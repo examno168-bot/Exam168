@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>狀元模擬考平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .logo::before {
+            content: "🏆";
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #667eea;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: #f8f9ff;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e8ff;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        /* Grade Selection */
+        .grade-selection {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .grade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .grade-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+        
+        .grade-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+        
+        .grade-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .grade-subjects {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 6rem 0;
+            background: #f8f9ff;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .pricing-card.popular {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .popular-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-label {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .footer-link {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 2rem;
+            text-align: center;
+            color: #95a5a6;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="logo">狀元模擬考平台</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">首頁</a></li>
+                <li><a href="#" class="nav-link">練習</a></li>
+                <li><a href="#" class="nav-link">學習樹</a></li>
+                <li><a href="#" class="nav-link">錯題本</a></li>
+                <li><a href="#" class="nav-link">方案</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">登入</a>
+                <a href="#" class="btn btn-primary">註冊</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>成為學習狀元的第一步</h1>
+            <p>智能化題庫練習 × AI 個人化學習 × 完整學習追蹤<br>讓每個學生都能找到最適合的學習路徑</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary btn-large">免費開始練習</a>
+                <a href="#" class="btn btn-outline btn-large">查看方案</a>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number">50,000+</span>
+                    <span class="stat-label">精選題目</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">活躍學生</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">學習滿意度</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">難度等級</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">核心功能特色</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">AI 智能題目生成</h3>
+                    <p>結合 Gemini API，根據課綱自動生成高品質題目，涵蓋所有學習重點</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">個人化學習樹</h3>
+                    <p>視覺化呈現學習進度，清楚了解各科目章節掌握度，規劃最佳學習路徑</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">智能錯題本</h3>
+                    <p>自動收集錯誤題目，運用間隔重複理論安排復習，提升學習效率</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3 class="feature-title">Canvas 答題系統</h3>
+                    <p>支援選擇題、填空題、作圖題等多種題型，數學公式渲染與圖形繪製</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3 class="feature-title">即時答案檢查</h3>
+                    <p>練習過程中即時回饋，計時功能幫助建立考試節奏感</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">學習分析報告</h3>
+                    <p>詳細的學習統計與進步軌跡分析，家長可查看子女學習概況</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grade Selection -->
+    <section class="grade-selection">
+        <div class="container">
+            <h2 class="section-title">選擇您的學習階段</h2>
+            <div class="grade-grid">
+                <div class="grade-card">
+                    <div class="feature-icon">🎒</div>
+                    <h3 class="grade-title">國小 (1-6年級)</h3>
+                    <p class="grade-subjects">國語文 • 數學 • 英語<br>自然科學 • 社會 • 藝術</p>
+                </div>
+                <div class="grade-card">
+                    <div class="feature-icon">📖</div>
+                    <h3 class="grade-title">國中 (7-9年級)</h3>
+                    <p class="grade-subjects">國文 • 數學 • 英語<br>自然科學 • 社會 • 藝術與人文</p>
+                </div>
+                <div class="grade-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="grade-title">高中 (10-12年級)</h3>
+                    <p class="grade-subjects">國文 • 數學 • 英文<br>物理 • 化學 • 生物 • 社會科</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">選擇最適合的學習方案</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>免費體驗</h3>
+                    <div class="price">免費</div>
+                    <div class="price-label">每日 5 題免費練習</div>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li>✓ 基礎題型練習</li>
+                        <li>✓ 簡易學習報告</li>
+                        <li>✓ 錯題收集</li>
+                        <li>✗ 進階分析</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%;">開始體驗</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">最受歡迎</div>
+                    <h3>點數包方案</h3>
+                    <div class="price">$299</div>
+                    <div class="price-label">100 點數包 (約可練習 50 題)</div>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li>✓ 所有難度題目</li>
+                        <li>✓ 完整學習樹</li>
+                        <li>✓ 詳細錯題本</li>
+                        <li>✓ AI 學習建議</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">立即購買</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>月費訂閱</h3>
+                    <div class="price">$899</div>
+                    <div class="price-label">每月無限練習</div>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li>✓ 無限題目練習</li>
+                        <li>✓ 家長報告</li>
+                        <li>✓ 優先客服</li>
+                        <li>✓ 新功能搶先體驗</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%;">選擇月費</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>產品功能</h3>
+                    <a href="#" class="footer-link">題目練習</a>
+                    <a href="#" class="footer-link">學習樹</a>
+                    <a href="#" class="footer-link">錯題本</a>
+                    <a href="#" class="footer-link">學習分析</a>
+                </div>
+                <div class="footer-section">
+                    <h3>學習資源</h3>
+                    <a href="#" class="footer-link">課綱對照</a>
+                    <a href="#" class="footer-link">學習指南</a>
+                    <a href="#" class="footer-link">考試技巧</a>
+                    <a href="#" class="footer-link">常見問題</a>
+                </div>
+                <div class="footer-section">
+                    <h3>支援服務</h3>
+                    <a href="#" class="footer-link">客服中心</a>
+                    <a href="#" class="footer-link">使用教學</a>
+                    <a href="#" class="footer-link">技術支援</a>
+                    <a href="#" class="footer-link">意見回饋</a>
+                </div>
+                <div class="footer-section">
+                    <h3>關於我們</h3>
+                    <a href="#" class="footer-link">公司介紹</a>
+                    <a href="#" class="footer-link">隱私政策</a>
+                    <a href="#" class="footer-link">服務條款</a>
+                    <a href="#" class="footer-link">聯絡我們</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 狀元模擬考平台. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 簡單的互動效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 滾動時 header 樣式變化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 50) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                }
+            });
+
+            // 卡片點擊效果
+            document.querySelectorAll('.grade-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    alert('即將跳轉到 ' + this.querySelector('.grade-title').textContent + ' 練習頁面');
+                });
+            });
+
+            // 按鈕點擊效果
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        const btnText = this.textContent;
+                        if (btnText.includes('免費') || btnText.includes('體驗')) {
+                            alert('跳轉到免費試用頁面');
+                        } else if (btnText.includes('註冊')) {
+                            alert('跳轉到註冊頁面');
+                        } else if (btnText.includes('登入')) {
+                            alert('跳轉到登入頁面');
+                        } else if (btnText.includes('購買')) {
+                            alert('跳轉到付款頁面');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
